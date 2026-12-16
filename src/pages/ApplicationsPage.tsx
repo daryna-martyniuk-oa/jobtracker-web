@@ -11,7 +11,7 @@ export function ApplicationsPage() {
   const query = useApplicationsQuery();
   const { pinnedIds, toggle } = usePinned();
   const [params, setParams] = useSearchParams();
-  const filters = readFilters(params);
+  const filters = useMemo(() => readFilters(params), [params]);
 
   const handleChange = useCallback(
     (name: keyof Filters, value: string) => {
@@ -31,8 +31,7 @@ export function ApplicationsPage() {
 
   const visible = useMemo(
     () => filterApplications(query.data ?? [], filters, pinnedIds),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [query.data, filters.q, filters.status, filters.work, filters.type, filters.pinned, pinnedIds],
+    [query.data, filters, pinnedIds],
   );
 
   return (

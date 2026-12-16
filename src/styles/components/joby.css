@@ -1,0 +1,77 @@
+/* ---------- Joby ---------- */
+.joby-card {
+  position: relative;
+  z-index: 1;
+  padding: 1.4rem;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.joby-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.joby-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.joby-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-primary-strong);
+}
+
+.joby-card__role {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.joby-card__status {
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-primary-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.joby-card__message {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+.joby-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.joby-card__link:hover {
+  background: color-mix(in srgb, var(--color-accent) 78%, var(--color-primary) 22%);
+  transform: translateY(-1px);
+}

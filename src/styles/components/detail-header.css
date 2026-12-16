@@ -1,0 +1,91 @@
+.breadcrumbs {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  min-width: 0;
+}
+
+.breadcrumbs li:last-child {
+  overflow: hidden;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumbs li + li::before {
+  margin-right: 0.4rem;
+  color: var(--color-text-muted);
+  content: '/';
+}
+
+.breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-primary-strong);
+  text-decoration: underline;
+}
+
+.application-detail__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.application-detail__identity {
+  display: flex;
+  flex: 1 1 24rem;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.application-detail__title {
+  min-width: 0;
+}
+
+.application-detail__company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.application-detail__title h1 {
+  overflow-wrap: anywhere;
+}
+
+.application-detail__title .job-card__company {
+  margin-top: 0;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-panel h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}

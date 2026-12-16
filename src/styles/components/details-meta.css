@@ -1,0 +1,121 @@
+/* ---------- Панелі, деталі, історія ---------- */
+.panel {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.container--narrow {
+  max-width: 52rem;
+}
+
+.dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-width: 32rem;
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+}
+
+.dialog::backdrop {
+  background: rgb(15 23 42 / 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.dialog h2 {
+  margin-bottom: 0.65rem;
+}
+
+.dialog p {
+  color: var(--color-text-muted);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.panel + .panel {
+  margin-top: 1rem;
+}
+
+.detail-list {
+  display: grid;
+  gap: 0.9rem 1.25rem;
+  margin: 0;
+}
+
+.detail-list__item {
+  min-width: 0;
+}
+
+.detail-list dt {
+  margin-bottom: 0.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.detail-list dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.detail-list--primary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-list--secondary {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-top: 1.1rem;
+}
+
+.application-detail__main {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.application-overview {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.detail-meta {
+  min-width: 0;
+}
+
+.application-detail__main .tabs__list {
+  margin-top: 1.25rem;
+}
+
+.detail-note,
+.detail-skills {
+  margin-top: 1.25rem;
+}
+
+.detail-note h2,
+.detail-skills h2,
+.panel__title {
+  margin-bottom: 0.65rem;
+  font-size: 1.1rem;
+}
+
+.detail-note p {
+  color: var(--color-text-muted);
+  white-space: pre-wrap;
+}
+
+.detail-skills .tag-list {
+  margin-top: 0;
+}

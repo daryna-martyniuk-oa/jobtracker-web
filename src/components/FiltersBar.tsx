@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   EMPLOYMENT_TYPES,
   EMPLOYMENT_TYPE_LABELS,
@@ -13,7 +14,7 @@ type Props = {
   onChange: (name: keyof Filters, value: string) => void;
 };
 
-export function FiltersBar({ filters, onChange }: Props) {
+export const FiltersBar = memo(function FiltersBar({ filters, onChange }: Props) {
   return (
     <form
       className="filters"
@@ -98,4 +99,4 @@ export function FiltersBar({ filters, onChange }: Props) {
       </label>
     </form>
   );
-}
+});

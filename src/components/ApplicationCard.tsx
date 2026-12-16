@@ -6,6 +6,7 @@ import { formatDate } from '../utils/dates';
 import { CompanyAvatar } from './CompanyAvatar';
 import { SearchHighlight } from './SearchHighlight';
 import { StatusBadge } from './StatusBadge';
+import { splitByQuery } from '../utils/highlight';
 
 type Props = {
   application: Application;
@@ -13,6 +14,28 @@ type Props = {
   isPinned: boolean;
   onTogglePin: (id: string) => void;
 };
+
+function sameHighlight(text: string, previousQuery: string, nextQuery: string): boolean {
+  const previous = splitByQuery(text, previousQuery);
+  const next = splitByQuery(text, nextQuery);
+
+  return (
+    previous.length === next.length &&
+    previous.every(
+      (part, index) => part.text === next[index].text && part.isMatch === next[index].isMatch,
+    )
+  );
+}
+
+function areCardPropsEqual(previous: Props, next: Props): boolean {
+  return (
+    previous.application === next.application &&
+    previous.isPinned === next.isPinned &&
+    previous.onTogglePin === next.onTogglePin &&
+    sameHighlight(previous.application.title, previous.query, next.query) &&
+    sameHighlight(previous.application.companyName ?? 'Без компанії', previous.query, next.query)
+  );
+}
 
 // memo: картка перемальовується лише коли змінилися її власні пропси
 export const ApplicationCard = memo(function ApplicationCard({
@@ -88,4 +111,4 @@ export const ApplicationCard = memo(function ApplicationCard({
       </div>
     </article>
   );
-});
+}, areCardPropsEqual);

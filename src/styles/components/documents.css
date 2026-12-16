@@ -1,0 +1,96 @@
+.doc-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.doc-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.doc-list__file {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.doc-list__icon {
+  flex: none;
+  width: 1.5rem;
+  color: var(--color-primary-strong);
+}
+
+.doc-list__details {
+  min-width: 0;
+}
+
+.doc-list__details a {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.doc-list__item .button {
+  flex: none;
+}
+
+.doc-list__item .button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.upload {
+  gap: 0.55rem;
+  padding: 1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.upload .input[type='file'] {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.35rem;
+}
+
+.upload .input[type='file']::file-selector-button {
+  margin-right: 0.65rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upload .input[type='file']:disabled::file-selector-button {
+  cursor: not-allowed;
+}
+
+@media (max-width: 51.99rem) {
+  .detail-list--primary,
+  .detail-list--secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .job-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .job-card__actions {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+  }
+}

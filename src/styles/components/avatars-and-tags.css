@@ -1,0 +1,118 @@
+/* ---------- Аватар компанії ---------- */
+.company-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--avatar-hue) 70% 92%);
+  color: hsl(var(--avatar-hue) 60% 26%);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.company-avatar--lg {
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.35rem;
+}
+
+[data-theme='dark'] .company-avatar {
+  background: hsl(var(--avatar-hue) 35% 22%);
+  color: hsl(var(--avatar-hue) 80% 85%);
+}
+
+/* ---------- Бейджі й теги ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.badge::before {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.badge[data-status='Applied'] {
+  background: var(--badge-applied-bg);
+  color: var(--badge-applied-fg);
+}
+
+.badge[data-status='TestTask'] {
+  background: var(--badge-testtask-bg);
+  color: var(--badge-testtask-fg);
+}
+
+.badge[data-status='Interview'] {
+  background: var(--badge-interview-bg);
+  color: var(--badge-interview-fg);
+}
+
+.badge[data-status='Offer'] {
+  background: var(--badge-offer-bg);
+  color: var(--badge-offer-fg);
+}
+
+.badge[data-status='Rejected'] {
+  background: var(--badge-rejected-bg);
+  color: var(--badge-rejected-fg);
+}
+
+.badge[data-status='Withdrawn'] {
+  background: var(--badge-withdrawn-bg);
+  color: var(--badge-withdrawn-fg);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.tag {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.tag--accent {
+  border-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+  color: var(--color-primary-strong);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+  background: var(--color-accent);
+}

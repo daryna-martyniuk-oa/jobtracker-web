@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import { getHue, getInitials } from '../utils/avatar';
 
 type Props = {
@@ -6,7 +6,7 @@ type Props = {
   size?: 'md' | 'lg';
 };
 
-export function CompanyAvatar({ name, size = 'md' }: Props) {
+export const CompanyAvatar = memo(function CompanyAvatar({ name, size = 'md' }: Props) {
   const style = { '--avatar-hue': getHue(name) } as CSSProperties;
 
   return (
@@ -14,4 +14,4 @@ export function CompanyAvatar({ name, size = 'md' }: Props) {
       {getInitials(name)}
     </span>
   );
-}
+});

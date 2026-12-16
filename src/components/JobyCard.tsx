@@ -42,7 +42,8 @@ export function JobyCard({ message, linkHref, linkLabel }: Props) {
       <p className="joby-card__message">{message}</p>
       {linkHref && linkLabel && (
         <Link className="joby-card__link" to={linkHref}>
-          {linkLabel}
+          <span>{linkLabel}</span>
+          <span aria-hidden="true">→</span>
         </Link>
       )}
     </aside>

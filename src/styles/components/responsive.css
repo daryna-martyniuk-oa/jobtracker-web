@@ -1,0 +1,107 @@
+@media (max-width: 35rem) {
+  .application-detail__main {
+    padding: 1.1rem;
+  }
+
+  .detail-list--primary,
+  .detail-list--secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .application-detail__identity {
+    flex-basis: 100%;
+    align-items: flex-start;
+  }
+
+  .application-detail__identity .company-avatar--lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1rem;
+  }
+
+  .application-detail__header {
+    gap: 1rem;
+  }
+
+  .detail-actions {
+    width: 100%;
+  }
+
+  .detail-actions .button {
+    flex: 1 1 auto;
+  }
+
+  .job-card {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .job-card__actions {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .doc-list__item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doc-list__item .button {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 40rem) {
+  .job-card__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 36px;
+    flex-wrap: nowrap;
+  }
+
+  .job-card__actions .badge,
+  .job-card__actions .job-card__pin {
+    min-height: 36px;
+    line-height: 1.1;
+  }
+
+  .job-card__actions .badge {
+    padding-inline: 0.5rem;
+  }
+
+  .job-card__actions .job-card__pin {
+    padding: 0.35rem 0.45rem;
+  }
+}
+
+@media (max-width: 399px) {
+  .skill-creator {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-creator .input {
+    flex-basis: 100%;
+  }
+
+  .skill-creator .button {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-form {
+    padding-left: 14px;
+  }
+
+  .search-form .button {
+    padding: 0.55rem 1rem;
+    font-size: 0.875rem;
+  }
+}

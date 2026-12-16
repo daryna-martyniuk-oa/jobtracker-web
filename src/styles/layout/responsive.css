@@ -1,0 +1,102 @@
+@media (max-width: 960px) {
+  .site-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem;
+    min-height: 0;
+    padding-block: 0.6rem;
+  }
+
+  .site-header__main {
+    display: contents;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    width: 100%;
+    overflow-x: auto;
+    gap: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav__link {
+    flex: 0 0 auto;
+    min-height: 2.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .site-header__actions {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 0.35rem;
+  }
+
+  .site-header__actions .button {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.84rem;
+  }
+
+  .site-header__add {
+    gap: 0.25rem;
+  }
+
+  .site-header__add-full {
+    display: none;
+  }
+
+  .site-header__add-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-nav {
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .site-nav__link {
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    gap: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .brand__logo {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .site-header__actions {
+    gap: 0.25rem;
+  }
+
+  .site-header__actions .button {
+    padding: 0.38rem 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .site-header__theme-full {
+    display: none;
+  }
+
+  .site-header__theme-short {
+    display: inline;
+  }
+}
