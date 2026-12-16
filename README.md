@@ -4,11 +4,9 @@
 
 | Ресурс            | Адреса                                         |
 | ----------------- | ---------------------------------------------- |
-| GitHub — фронтенд | `https://github.com/<username>/jobtracker-web` |
-| GitHub — .NET API | `https://github.com/<username>/JobTracker`     |
-| Vercel            | `https://<project>.vercel.app/`                |
-
-> Перед поданням замініть адреси з `<...>` на фактичні посилання на репозиторії та опублікований застосунок.
+| GitHub — фронтенд | `https://github.com/daryna-martyniuk-oa/jobtracker-web` |
+| GitHub — .NET API | `https://github.com/daryna-martyniuk/job_tracker_rest_api_final_project`     |
+| Vercel            | `https://jobtracker-web-liard.vercel.app/applications/application-brightbyte-frontend`                |
 
 ## Про проєкт та суть рішення
 
@@ -182,7 +180,6 @@ flowchart TD
     filterApplications --> ApplicationList
 ```
 
-## Доступність — axe DevTools (Рівень C)
 
 ## Доступність — axe DevTools (Рівень C)
 
@@ -222,13 +219,6 @@ flowchart TD
 - До оптимізації: _додати скриншот із заміром і фазою mount/update_
 - Після оптимізації: _додати скриншот із заміром і фазою mount/update_
 
-## Підсумок за рівнями E → D → C → B → A
-
-- **E:** React 19, Vite і TypeScript; компоненти з пропсами, керовані поля та форми, стани React і ефекти, списки зі стабільними ключами; ESLint і Prettier; дерево компонентів наведено вище.
-- **D:** React Router 8 із головною, списком, формою, маршрутом деталей із `:id`, редагуванням, компаніями та 404; окремі API-модулі; стани завантаження, помилки й порожнього результату; передавання `AbortSignal` до `fetch`; SPA rewrite у `vercel.json`.
-- **C:** React Hook Form + Zod для форм відгуків і компаній, помилки полів через `aria-invalid` / `aria-describedby`, обробка помилок API й сповіщення; власні хуки `usePinned` і `useServerErrors`; фільтри в URL; діаграма потоку даних і таблиця аудиту axe DevTools.
-- **B:** Zustand-стори `usePinnedStore` і `useUiStore` для спільного клієнтського стану; Compound Components для `Tabs`.
-- **A:** TanStack Query для запитів, мутацій, кешування та інвалідації; мемоізація `ApplicationCard`, `FiltersBar`, `CompanyAvatar`, `StatusBadge` і обчислень/обробника у `ApplicationsPage`; `<DevProfiler>`; Vitest + React Testing Library; TypeScript `strict: true`. Фактичні значення Profiler потрібно внести в таблицю та додати скриншоти.
 
 ## Використання AI-інструментів
 
