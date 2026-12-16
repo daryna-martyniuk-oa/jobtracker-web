@@ -33,7 +33,8 @@
   min-width: 0;
 }
 
-.doc-list__details a {
+.doc-list__details a,
+.doc-list__name {
   display: block;
   overflow-wrap: anywhere;
   font-weight: 600;

@@ -1,0 +1,261 @@
+{
+  "skills": [
+    { "id": "skill-typescript", "name": "TypeScript", "createdAt": "2026-01-10T09:00:00.000Z" },
+    { "id": "skill-react", "name": "React", "createdAt": "2026-01-10T09:05:00.000Z" },
+    { "id": "skill-node", "name": "Node.js", "createdAt": "2026-01-10T09:10:00.000Z" },
+    { "id": "skill-python", "name": "Python", "createdAt": "2026-01-10T09:15:00.000Z" },
+    { "id": "skill-postgres", "name": "PostgreSQL", "createdAt": "2026-01-10T09:20:00.000Z" },
+    { "id": "skill-docker", "name": "Docker", "createdAt": "2026-01-10T09:25:00.000Z" },
+    { "id": "skill-csharp", "name": "C#", "createdAt": "2026-01-10T09:30:00.000Z" },
+    { "id": "skill-aws", "name": "AWS", "createdAt": "2026-01-10T09:35:00.000Z" }
+  ],
+  "companies": [
+    {
+      "id": "company-brightbyte",
+      "name": "BrightByte",
+      "website": "https://brightbyte.example",
+      "notes": "Product team building tools for modern teams.",
+      "createdAt": "2026-01-12T10:00:00.000Z",
+      "updatedAt": null
+    },
+    {
+      "id": "company-northstar",
+      "name": "Northstar Labs",
+      "website": "https://northstar.example",
+      "notes": "Cloud infrastructure and developer tooling.",
+      "createdAt": "2026-01-12T10:05:00.000Z",
+      "updatedAt": null
+    },
+    {
+      "id": "company-cloudharbor",
+      "name": "Cloud Harbor",
+      "website": "https://cloudharbor.example",
+      "notes": "Data platforms for international customers.",
+      "createdAt": "2026-01-12T10:10:00.000Z",
+      "updatedAt": null
+    },
+    {
+      "id": "company-pixelworks",
+      "name": "PixelWorks",
+      "website": null,
+      "notes": "Software engineering studio with a distributed team.",
+      "createdAt": "2026-01-12T10:15:00.000Z",
+      "updatedAt": null
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-brightbyte-frontend",
+      "companyId": "company-brightbyte",
+      "companyName": "BrightByte",
+      "title": "Frontend Engineer",
+      "description": "Build accessible product experiences with a small, collaborative team.",
+      "status": "Applied",
+      "workFormat": "Remote",
+      "employmentType": "FullTime",
+      "appliedAt": "2026-12-12",
+      "createdAt": "2026-12-12T09:00:00.000Z",
+      "updatedAt": null,
+      "attributes": {
+        "salaryMin": 3200,
+        "salaryMax": 4500,
+        "currency": "USD",
+        "location": "Україна · віддалено",
+        "source": "Company website",
+        "vacancyUrl": "https://brightbyte.example/careers/frontend",
+        "priority": 4,
+        "responseDeadline": "2026-12-22"
+      },
+      "skills": [
+        { "id": "skill-typescript", "name": "TypeScript", "createdAt": "2026-01-10T09:00:00.000Z" },
+        { "id": "skill-react", "name": "React", "createdAt": "2026-01-10T09:05:00.000Z" }
+      ],
+      "documents": [],
+      "statusHistory": [
+        {
+          "id": "history-brightbyte-applied",
+          "status": "Applied",
+          "changedAt": "2026-12-12T09:00:00.000Z",
+          "comment": "Application submitted through the company website."
+        }
+      ]
+    },
+    {
+      "id": "application-northstar-backend",
+      "companyId": "company-northstar",
+      "companyName": "Northstar Labs",
+      "title": "Backend Developer",
+      "description": "Design reliable APIs and services for a cloud developer platform.",
+      "status": "Interview",
+      "workFormat": "Hybrid",
+      "employmentType": "FullTime",
+      "appliedAt": "2026-12-03",
+      "createdAt": "2026-12-03T11:30:00.000Z",
+      "updatedAt": "2026-12-15T13:00:00.000Z",
+      "attributes": {
+        "salaryMin": 4000,
+        "salaryMax": 5500,
+        "currency": "USD",
+        "location": "Київ",
+        "source": "LinkedIn",
+        "vacancyUrl": "https://northstar.example/jobs/backend",
+        "priority": 5,
+        "responseDeadline": "2026-12-20"
+      },
+      "skills": [
+        { "id": "skill-node", "name": "Node.js", "createdAt": "2026-01-10T09:10:00.000Z" },
+        { "id": "skill-postgres", "name": "PostgreSQL", "createdAt": "2026-01-10T09:20:00.000Z" },
+        { "id": "skill-docker", "name": "Docker", "createdAt": "2026-01-10T09:25:00.000Z" }
+      ],
+      "documents": [],
+      "statusHistory": [
+        {
+          "id": "history-northstar-applied",
+          "status": "Applied",
+          "changedAt": "2026-12-03T11:30:00.000Z",
+          "comment": "Sent CV and portfolio."
+        },
+        {
+          "id": "history-northstar-interview",
+          "status": "Interview",
+          "changedAt": "2026-12-15T13:00:00.000Z",
+          "comment": "Technical interview scheduled for next week."
+        }
+      ]
+    },
+    {
+      "id": "application-cloudharbor-data",
+      "companyId": "company-cloudharbor",
+      "companyName": "Cloud Harbor",
+      "title": "Data Engineer",
+      "description": "Develop data pipelines and improve analytics infrastructure.",
+      "status": "Offer",
+      "workFormat": "Remote",
+      "employmentType": "FullTime",
+      "appliedAt": "2026-11-18",
+      "createdAt": "2026-11-18T08:45:00.000Z",
+      "updatedAt": "2026-12-14T16:20:00.000Z",
+      "attributes": {
+        "salaryMin": 4500,
+        "salaryMax": 6200,
+        "currency": "USD",
+        "location": "Європа · віддалено",
+        "source": "Referral",
+        "vacancyUrl": "https://cloudharbor.example/jobs/data-engineer",
+        "priority": 5,
+        "responseDeadline": "2026-12-19"
+      },
+      "skills": [
+        { "id": "skill-python", "name": "Python", "createdAt": "2026-01-10T09:15:00.000Z" },
+        { "id": "skill-postgres", "name": "PostgreSQL", "createdAt": "2026-01-10T09:20:00.000Z" },
+        { "id": "skill-aws", "name": "AWS", "createdAt": "2026-01-10T09:35:00.000Z" }
+      ],
+      "documents": [],
+      "statusHistory": [
+        {
+          "id": "history-cloudharbor-applied",
+          "status": "Applied",
+          "changedAt": "2026-11-18T08:45:00.000Z",
+          "comment": "Applied after a referral from a former colleague."
+        },
+        {
+          "id": "history-cloudharbor-interview",
+          "status": "Interview",
+          "changedAt": "2026-12-02T10:00:00.000Z",
+          "comment": "Completed two interview rounds."
+        },
+        {
+          "id": "history-cloudharbor-offer",
+          "status": "Offer",
+          "changedAt": "2026-12-14T16:20:00.000Z",
+          "comment": "Received an offer; reviewing the details."
+        }
+      ]
+    },
+    {
+      "id": "application-pixelworks-dotnet",
+      "companyId": "company-pixelworks",
+      "companyName": "PixelWorks",
+      "title": ".NET Software Engineer",
+      "description": "Maintain business applications and help modernize backend services.",
+      "status": "Rejected",
+      "workFormat": "Office",
+      "employmentType": "FullTime",
+      "appliedAt": "2026-11-27",
+      "createdAt": "2026-11-27T14:10:00.000Z",
+      "updatedAt": "2026-12-09T15:40:00.000Z",
+      "attributes": {
+        "salaryMin": 2800,
+        "salaryMax": 3800,
+        "currency": "USD",
+        "location": "Львів",
+        "source": "Djinni",
+        "vacancyUrl": "https://pixelworks.example/jobs/dotnet",
+        "priority": 2,
+        "responseDeadline": null
+      },
+      "skills": [
+        { "id": "skill-csharp", "name": "C#", "createdAt": "2026-01-10T09:30:00.000Z" },
+        { "id": "skill-postgres", "name": "PostgreSQL", "createdAt": "2026-01-10T09:20:00.000Z" }
+      ],
+      "documents": [],
+      "statusHistory": [
+        {
+          "id": "history-pixelworks-applied",
+          "status": "Applied",
+          "changedAt": "2026-11-27T14:10:00.000Z",
+          "comment": null
+        },
+        {
+          "id": "history-pixelworks-interview",
+          "status": "Interview",
+          "changedAt": "2026-12-04T12:15:00.000Z",
+          "comment": "Completed an introductory interview."
+        },
+        {
+          "id": "history-pixelworks-rejected",
+          "status": "Rejected",
+          "changedAt": "2026-12-09T15:40:00.000Z",
+          "comment": "The team selected another candidate."
+        }
+      ]
+    },
+    {
+      "id": "application-brightbyte-fullstack",
+      "companyId": "company-brightbyte",
+      "companyName": "BrightByte",
+      "title": "Full Stack Developer",
+      "description": "Work across the React interface and Node.js services.",
+      "status": "Applied",
+      "workFormat": "Remote",
+      "employmentType": "Contract",
+      "appliedAt": "2026-12-16",
+      "createdAt": "2026-12-16T10:00:00.000Z",
+      "updatedAt": null,
+      "attributes": {
+        "salaryMin": 3500,
+        "salaryMax": 5000,
+        "currency": "USD",
+        "location": "Віддалено",
+        "source": "Company website",
+        "vacancyUrl": "https://brightbyte.example/careers/fullstack",
+        "priority": 3,
+        "responseDeadline": "2026-12-27"
+      },
+      "skills": [
+        { "id": "skill-react", "name": "React", "createdAt": "2026-01-10T09:05:00.000Z" },
+        { "id": "skill-node", "name": "Node.js", "createdAt": "2026-01-10T09:10:00.000Z" },
+        { "id": "skill-typescript", "name": "TypeScript", "createdAt": "2026-01-10T09:00:00.000Z" }
+      ],
+      "documents": [],
+      "statusHistory": [
+        {
+          "id": "history-brightbyte-fullstack",
+          "status": "Applied",
+          "changedAt": "2026-12-16T10:00:00.000Z",
+          "comment": "Application sent; waiting for a response."
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useRef, type ChangeEvent } from 'react';
-import { toApiError, type ApiError } from '../api/client';
+import { isFallbackActive, toApiError, type ApiError } from '../api/client';
 import type { ApplicationDocument } from '../api/schemas';
 import { useDeleteDocument, useUploadDocument } from '../hooks/mutations';
 import { useUiStore } from '../state/useUiStore';
@@ -74,7 +74,11 @@ export function DocumentsPanel({ applicationId, documents }: Props) {
           disabled={upload.isPending}
           onChange={(event) => void handleChange(event)}
         />
-        <p className="field__hint">PDF, PNG, JPG, DOCX або TXT, до 10 МБ.</p>
+        <p className="field__hint">
+          {isFallbackActive()
+            ? 'У демо-режимі в цьому браузері зберігаються лише метадані файлу.'
+            : 'PDF, PNG, JPG, DOCX або TXT, до 10 МБ.'}
+        </p>
       </div>
     </div>
   );

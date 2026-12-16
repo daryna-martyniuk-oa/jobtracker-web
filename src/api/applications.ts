@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { ApplicationStatus, Currency, EmploymentType, WorkFormat } from '../types/lookups';
-import { apiUrl, request, requestVoid } from './client';
+import { apiUrl, isFallbackActive, request, requestVoid } from './client';
 import {
   applicationSchema,
   documentSchema,
@@ -83,6 +83,7 @@ export function deleteDocument(applicationId: string, documentId: string): Promi
   });
 }
 
-export function documentUrl(applicationId: string, documentId: string): string {
+export function documentUrl(applicationId: string, documentId: string): string | null {
+  if (isFallbackActive()) return null;
   return apiUrl(`/applications/${applicationId}/documents/${documentId}`);
 }

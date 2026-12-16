@@ -1,6 +1,8 @@
 import { z, type ZodType } from 'zod';
+import { fallbackRequest, type FallbackRequestOptions } from './fallbackStore';
 
 const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+let fallbackActive = API_URL === '';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -15,11 +17,23 @@ export class ApiError extends Error {
 }
 
 export function toApiError(error: unknown): ApiError {
-  return error instanceof ApiError ? error : new ApiError(0, 'Сталася невідома помилка');
+  if (error instanceof ApiError) return error;
+  return new ApiError(0, error instanceof Error ? error.message : 'Сталася невідома помилка');
+}
+
+export function isFallbackActive(): boolean {
+  return fallbackActive;
 }
 
 export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
+}
+
+class NetworkRequestError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'NetworkRequestError';
+  }
 }
 
 const problemSchema = z.object({
@@ -48,12 +62,24 @@ async function readError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, text || `Помилка ${response.status}`);
 }
 
-type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-  body?: unknown;
-  form?: FormData;
-  signal?: AbortSignal;
-};
+type RequestOptions = FallbackRequestOptions;
+
+async function requestFallback<T>(
+  path: string,
+  schema: ZodType<T>,
+  options: RequestOptions,
+): Promise<T> {
+  try {
+    return schema.parse(await fallbackRequest(path, options));
+  } catch (error) {
+    if (isAbortError(error)) throw error;
+    if (error instanceof ApiError) throw error;
+    if (error instanceof z.ZodError) {
+      throw new ApiError(500, 'Демо-сховище містить дані несумісного формату.');
+    }
+    throw new ApiError(0, error instanceof Error ? error.message : 'Помилка демо-сховища.');
+  }
+}
 
 async function send(
   path: string,
@@ -73,9 +99,12 @@ async function send(
       throw error;
     }
 
-    throw new ApiError(0, 'Немає зв’язку з сервером. Перевір підключення й спробуй ще раз.');
+    throw new NetworkRequestError(
+      error instanceof Error ? error.message : 'Network request failed',
+    );
   }
 
+  fallbackActive = false;
   if (!response.ok) {
     throw await readError(response);
   }
@@ -89,13 +118,49 @@ export async function request<T>(
   schema: ZodType<T>,
   options: RequestOptions = {},
 ): Promise<T> {
-  const response = await send(path, options);
-  const data: unknown = await response.json();
-  return schema.parse(data);
+  if (!API_URL) {
+    fallbackActive = true;
+    return requestFallback(path, schema, options);
+  }
+
+  try {
+    const response = await send(path, options);
+    const data: unknown = await response.json();
+    return schema.parse(data);
+  } catch (error) {
+    if (!(error instanceof NetworkRequestError)) throw error;
+    fallbackActive = true;
+    return requestFallback(path, schema, options);
+  }
 }
 
 export async function requestVoid(path: string, options: RequestOptions = {}): Promise<void> {
-  await send(path, options);
+  if (!API_URL) {
+    fallbackActive = true;
+    try {
+      await fallbackRequest(path, options);
+      return;
+    } catch (error) {
+      if (isAbortError(error)) throw error;
+      throw new ApiError(0, error instanceof Error ? error.message : 'Помилка демо-сховища.');
+    }
+  }
+
+  try {
+    await send(path, options);
+  } catch (error) {
+    if (!(error instanceof NetworkRequestError)) throw error;
+    fallbackActive = true;
+    try {
+      await fallbackRequest(path, options);
+    } catch (fallbackError) {
+      if (isAbortError(fallbackError)) throw fallbackError;
+      throw new ApiError(
+        0,
+        fallbackError instanceof Error ? fallbackError.message : 'Помилка демо-сховища.',
+      );
+    }
+  }
 }
 
 export function apiUrl(path: string): string {
