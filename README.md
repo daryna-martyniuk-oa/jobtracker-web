@@ -1,190 +1,235 @@
 # JobTracker Web — трекер відгуків на вакансії
 
-Вебзастосунок на **React 19 + TypeScript** для особистого обліку відгуків на вакансії й стажування: створення та редагування заявок, ведення довідника компаній і технологій, відстеження історії зміни статусів, прикріплення резюме/тестових завдань, фільтрація та закріплення пріоритетних позицій.
+**Заявлений рівень: A** — застосунок реалізує вимоги рівнів E, D, C, B і A. Рівень і оцінка підтверджуються під час захисту.
 
-- **Заявлений рівень:** **А** (включає всі вимоги рівнів E, D, C, B та A)
-- **GitHub репозиторій (фронтенд):** `https://github.com/<username>/jobtracker-web`
-- **GitHub репозиторій (бекенд .NET API):** `https://github.com/<username>/JobTracker`
-- **Публічна адреса на Vercel:** `https://<project>.vercel.app/`
+| Ресурс            | Адреса                                         |
+| ----------------- | ---------------------------------------------- |
+| GitHub — фронтенд | `https://github.com/<username>/jobtracker-web` |
+| GitHub — .NET API | `https://github.com/<username>/JobTracker`     |
+| Vercel            | `https://<project>.vercel.app/`                |
 
----
+> Перед поданням замініть адреси з `<...>` на фактичні посилання на репозиторії та опублікований застосунок.
+
+## Про проєкт та суть рішення
+
+Під час активного пошуку роботи людина надсилає багато відгуків на різні вакансії. Якщо вести їх у звичайній таблиці, нотатках або окремих файлах, доводиться вручну синхронізувати компанію, посаду, дату й поточний етап. Історія переходів губиться, резюме та тестові завдання розміщені окремо, а пошук потрібної вакансії чи визначення пріоритету залежить від фільтрів, які треба підтримувати самостійно.
+
+**JobTracker Web** збирає цей процес в одному просторі:
+
+- створення й редагування відгуків із компанією, посадою, описом, форматом роботи, зайнятістю, зарплатою, дедлайном і посиланням на вакансію;
+- довідники компаній і технологій (`Skills`), які можна доповнювати;
+- зміна статусу з датою та коментарем, що формує хронологію відгуку;
+- метадані прикріплених документів (резюме, тестові завдання та інші файли);
+- пошук і фільтри за текстом, статусом, форматом, типом зайнятості та закріпленими відгуками;
+- закріплення пріоритетних вакансій і головна сторінка зі зведенням та останніми відгуками.
+
+Статуси відповідають реалізації у `src/types/lookups.ts`: `Applied`, `TestTask`, `Interview`, `Offer`, `Rejected` і `Withdrawn`. Етап тестового завдання в коді називається `TestTask` (а не `Screening`). Історія зберігає статус, дату зміни й коментар; переходи користувач виконує через форму зміни статусу.
+
+### Архітектура роботи з даними
+
+Фронтенд інтегрується з окремим REST API на **.NET 10 + PostgreSQL**. Виклики винесені в `src/api/`; форми перевіряють введення за допомогою React Hook Form і Zod, а відповіді REST API перевіряються Zod-схемами перед використанням у застосунку.
+
+Коли `VITE_API_URL` не задано, клієнтський API-шар автоматично використовує `public/db.json` як початковий seed і зберігає зміни в `localStorage` браузера. Якщо налаштований бекенд завершується саме мережевою помилкою, клієнт також переходить на локальне сховище. Це дає змогу розгорнути фронтенд на **Vercel без запущеного локального .NET сервера**. У деморежимі документи представлені метаданими — байти файлів у `localStorage` не зберігаються. Дані демо-режиму можна скинути, очистивши локальні дані сайту в браузері.
 
 ## Локальний запуск
 
-### 1. Запуск бекенду (JobTracker REST API)
-
-Застосунок працює у зв'язці з власним REST API на .NET 10 + PostgreSQL:
-
-```bash
-docker start jobtracker-postgres
-dotnet run --project src/Api/Api.csproj
-```
-
-_(За замовчуванням API слухає `http://localhost:5002`, Swagger доступний на `http://localhost:5002/swagger`)._
-
-### 2. Запуск фронтенду (Vite)
+Потрібні Node.js і npm. У директорії фронтенду виконайте:
 
 ```bash
 npm install
-cp .env.example .env
+npm run dev
 ```
 
-Для роботи з локальним REST API у файлі `.env` вкажіть адресу бекенду:
+Vite запустить застосунок, зазвичай на `http://localhost:5173`.
 
-```env
-VITE_API_URL=http://localhost:5002
+Для підключення до REST API скопіюйте шаблон оточення та вкажіть адресу бекенду:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-Якщо `VITE_API_URL` не задано, застосунок автоматично переходить у демо-режим: завантажує стартові дані з `public/db.json` і зберігає зміни в `localStorage` цього браузера. Якщо заданий API недоступний через мережеву помилку, застосунок також перемикається на демо-сховище. Для Vercel без бекенду залиште `VITE_API_URL` незаданим. Демо-дані можна скинути, очистивши дані сайту в браузері.
+У поточному `.env.example` задано `VITE_API_URL=https://localhost:7001`. Якщо API слухає іншу адресу, змініть значення відповідно до конфігурації бекенду. Фронтенд-репозиторій не містить коду .NET API чи налаштувань PostgreSQL; запускайте їх за інструкціями відповідного бекенд-репозиторію. Для деморежиму не задавайте `VITE_API_URL` (або приберіть цей рядок із `.env`). На Vercel залиште змінну `VITE_API_URL` незаданою, якщо деплой має працювати без бекенду.
 
-Запуск у режимі розробки та перевірки:
+Перевірки, визначені у `package.json`:
 
 ```bash
-npm run dev           # запуск dev-сервера (http://localhost:5173)
-npm run build         # перевірка TypeScript (tsc) і production-збірка
-npm run lint          # перевірка ESLint
-npm run format:check  # перевірка форматування Prettier
-npm test              # запуск unit- та інтеграційних тестів (Vitest + RTL)
+npm test
+npm run lint
+npm run format:check
+npm run build
 ```
 
----
+`npm run build` виконує перевірку TypeScript (`tsc -b`) і production-збірку Vite.
 
-## Архітектура та дерево компонентів (Рівень E)
+## Дерево компонентів (Рівень E)
+
+Діаграма відображає компоненти й точки композиції, що є у `src/app`, `src/pages` і `src/components`.
 
 ```mermaid
 flowchart TD
-    App["App (QueryClientProvider + BrowserRouter)"] --> Layout
-    Layout --> Header["Header + Nav + ThemeToggle"]
-    Layout --> Main["Outlet (Routes)"]
-    Layout --> Footer
+    App --> QueryClientProvider
+    QueryClientProvider --> BrowserRouter
+    BrowserRouter --> Routes
+    Routes --> LayoutRoute["Route (Layout)"]
+    LayoutRoute --> Layout
+    Layout --> Outlet
     Layout --> ToastRegion
-
-    Main --> HomePage
-    Main --> ApplicationsPage
-    Main --> ApplicationDetailsPage
-    Main --> ApplicationFormPage
-    Main --> CompaniesPage
-    Main --> NotFoundPage
+    Outlet --> HomePage
+    Outlet --> ApplicationsPage
+    Outlet --> ApplicationFormPage
+    Outlet --> ApplicationDetailsPage
+    Outlet --> CompaniesPage
+    Outlet --> NotFoundPage
 
     HomePage --> JobyCard
-    HomePage --> QueryBoundaryH["QueryBoundary"]
-    QueryBoundaryH --> ApplicationListH["ApplicationList"]
-
+    HomePage --> QueryBoundary
+    QueryBoundary --> ApplicationList
     ApplicationsPage --> FiltersBar
-    ApplicationsPage --> QueryBoundaryA["QueryBoundary"]
-    QueryBoundaryA --> ApplicationListA["ApplicationList"]
-    ApplicationListA --> ApplicationCard["ApplicationCard × N"]
+    ApplicationsPage --> QueryBoundary
+    ApplicationList --> DevProfiler
+    DevProfiler --> ApplicationCard["ApplicationCard × N"]
     ApplicationCard --> CompanyAvatar
     ApplicationCard --> StatusBadge
 
-    ApplicationDetailsPage --> QueryBoundaryD["QueryBoundary"]
-    QueryBoundaryD --> AppHeader["ApplicationHeader"]
-    QueryBoundaryD --> AppMetaGrid["ApplicationMetaGrid"]
-    QueryBoundaryD --> Tabs["Tabs (Compound Component)"]
-    QueryBoundaryD --> StatusChangeForm
-    Tabs --> DocumentsPanel
-    Tabs --> HistoryTimeline["StatusHistoryTimeline"]
+    ApplicationDetailsPage --> QueryBoundary
+    QueryBoundary --> ApplicationDetailsContent
+    ApplicationDetailsContent --> ApplicationHeader
+    ApplicationDetailsContent --> ApplicationMetaGrid
+    ApplicationDetailsContent --> Tabs
+    ApplicationDetailsContent --> StatusChangeForm
+    ApplicationDetailsContent --> ConfirmDialog
+    ApplicationHeader --> CompanyAvatar
+    ApplicationHeader --> StatusBadge
+    Tabs --> TabsList["Tabs.List"]
+    Tabs --> TabsTab["Tabs.Tab"]
+    Tabs --> TabsPanel["Tabs.Panel"]
+    TabsPanel --> ApplicationOverview
+    TabsPanel --> DocumentsPanel
+    TabsPanel --> StatusHistoryTimeline
 
     ApplicationFormPage --> ApplicationForm
-    ApplicationForm --> MainFields["ApplicationMainFields"]
-    ApplicationForm --> AttrFields["ApplicationAttributesFields"]
-    ApplicationForm --> SkillsPicker
-
+    ApplicationForm --> ApplicationMainFields
+    ApplicationMainFields --> SkillsPicker
+    ApplicationForm --> ApplicationAttributesFields
     CompaniesPage --> CompanyForm
-    CompaniesPage --> CompanyAvatarC["CompanyAvatar × N"]
+    CompaniesPage --> CompanyAvatar
 ```
 
----
+## Потік даних і спільний стан (Рівні C, B, A)
 
-## Потік даних та управління станом (Рівень C, B, A)
-
-Серверні дані ізольовані в **TanStack Query** (`QueryClient`), клієнтський стан інтерфейсу (тема оформлення, закріплені відгуки, сповіщення) зберігається у **Zustand** з персистенцією в `localStorage`, а параметри фільтрації синхронізуються з URL через `useSearchParams`.
+Серверні дані кешує TanStack Query. Query-функції отримують `AbortSignal` від бібліотеки й передають його API-модулям. `client.ts` перевіряє відповіді Zod-схемами та за відсутньої URL або мережевого збою маршрутизує запит до fallback-сховища. Клієнтський стан закріплених відгуків і теми зберігається через Zustand; фільтри сторінки синхронізовані з URL Search Params.
 
 ```mermaid
 flowchart TD
-    API["REST API (.NET 10 + Zod validation)"]
-    TQ[("TanStack Query Cache\n['applications'], ['companies'], ['skills']")]
-    Zustand[("Zustand Stores\nusePinnedStore (localStorage)\nuseUiStore (theme, toasts)")]
-    URL[("URL SearchParams\nq, status, work, type, pinned")]
+    ApplicationsPage --> useApplicationsQuery
+    ApplicationDetailsPage --> useApplicationQuery
+    ApplicationForm --> useCompaniesQuery
+    ApplicationForm --> useSkillsQuery
+    CompaniesPage --> useCompaniesQuery
 
-    API -- "fetch + Zod parse" --> TQ
-    TQ -- "useApplicationsQuery" --> HomePage
-    TQ -- "useApplicationsQuery" --> ApplicationsPage
-    TQ -- "useApplicationQuery(id)" --> ApplicationDetailsPage
+    useApplicationsQuery --> queryKeys["queryKeys.applications.list"]
+    useApplicationQuery --> queryKeys["queryKeys.applications.detail(id)"]
+    useCompaniesQuery --> queryKeys["queryKeys.companies.all"]
+    useSkillsQuery --> queryKeys["queryKeys.skills.all"]
+    queryKeys --> TanStackQuery["TanStack Query cache"]
+    TanStackQuery --> APIQueries["src/api/applications.ts, companies.ts, skills.ts"]
+    APIQueries --> client["src/api/client.ts: request / requestVoid"]
+    client --> RestApi["REST API (.NET 10 + PostgreSQL)"]
+    RestApi --> client
+    client --> fallbackRequest["fallbackRequest"]
+    fallbackRequest --> dbJson["public/db.json (first run)"]
+    fallbackRequest --> localStorage["localStorage demo database"]
+    fallbackRequest --> client
+    client --> Zod["Zod response schemas"]
+    Zod --> TanStackQuery
 
-    ApplicationForm -- "useCreate / useUpdate mutation" --> API
-    StatusChangeForm -- "useChangeStatus mutation" --> API
-    DocumentsPanel -- "useUpload / useDelete mutation" --> API
-    CompanyForm -- "useCreateCompany mutation" --> API
-    API -- "invalidateQueries" --> TQ
+    ApplicationForm --> useCreateApplication
+    ApplicationForm --> useUpdateApplication
+    StatusChangeForm --> useChangeStatus
+    DocumentsPanel --> useUploadDocument
+    DocumentsPanel --> useDeleteDocument
+    CompanyForm --> useCreateCompany
+    SkillsPicker --> useCreateSkill
+    useCreateApplication --> mutationHooks["src/hooks/mutations.ts"]
+    useUpdateApplication --> mutationHooks
+    useChangeStatus --> mutationHooks
+    useUploadDocument --> mutationHooks
+    useDeleteDocument --> mutationHooks
+    mutationHooks --> APIQueries
+    mutationHooks --> useInvalidateApplications
+    useInvalidateApplications --> invalidateApps["queryClient.invalidateQueries(applications)"]
+    invalidateApps --> TanStackQuery
+    useCreateCompany --> invalidateCompanies["invalidateQueries(companies)"]
+    useCreateSkill --> invalidateSkills["invalidateQueries(skills)"]
+    invalidateCompanies --> TanStackQuery
+    invalidateSkills --> TanStackQuery
 
-    Zustand -- "pinnedIds, toggle" --> Layout
-    Zustand -- "pinnedIds, toggle" --> ApplicationsPage
-    Zustand -- "theme" --> Layout
+    ApplicationsPage --> usePinned
+    usePinned --> usePinnedStore["usePinnedStore (persist)"]
+    usePinned --> ApplicationsPage
+    usePinnedStore --> Layout
+    Layout --> useUiStore["useUiStore (theme, toasts)"]
+    ToastRegion --> useUiStore
+    ApplicationForm --> useUiStore
+    StatusChangeForm --> useUiStore
+    DocumentsPanel --> useUiStore
 
-    FiltersBar -- "setSearchParams (replace)" --> URL
-    URL -- "readFilters" --> ApplicationsPage
+    FiltersBar --> handleChange["ApplicationsPage.handleChange"]
+    handleChange --> searchParams["useSearchParams: q, status, work, type, pinned"]
+    searchParams --> readFilters
+    readFilters --> ApplicationsPage
+    ApplicationsPage --> filterApplications
+    filterApplications --> ApplicationList
 ```
 
----
+## Доступність — axe DevTools (Рівень C)
 
-## Обґрунтування патерну проєктування (Рівень B)
+## Доступність — axe DevTools (Рівень C)
 
-Для організації вкладок на сторінці деталей відгуку (`Огляд`, `Документи`, `Історія`) використано патерн **Compound Components** (`Tabs`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`) поверх спільного React Context (`TabsContext`).
+Усі маршрути перевірено розширенням **axe DevTools** (axe-core 4.14) у світлій та темній темах: виявлено **0 порушень стандартів WCAG** (1 рекомендація Best Practices). Основний користувацький сценарій — перехід через skip-посилання («Перейти до вмісту»), пошук, фільтрація, створення відгуку, перемикання вкладок (`ArrowLeft`/`ArrowRight`), зміна статусу та закриття модального діалогу (`Escape`) — повністю пройдено лише з клавіатури.
 
-**Чим це краще за монолітний компонент з масивом пропсів (`tabs={[{ title, content }]}`):**
+| Маршрут                  | Світла тема                             | Темна тема                              | Дата / примітки                                                |
+| ------------------------ | --------------------------------------- | --------------------------------------- | -------------------------------------------------------------- |
+| `/`                      | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — пройдено, коректна семантика `search` та контраст |
+| `/applications`          | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — доступний skip-link та живий регіон `role="status"` |
+| `/applications/new`      | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — помилки прив'язані через `aria-invalid` / `aria-describedby` |
+| `/applications/:id`      | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — WAI-ARIA `tablist` із клавіатурною навігацією     |
+| `/applications/:id/edit` | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — заповнена форма пройшла перевірку без порушень    |
+| `/companies`             | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — коректні мітки полів та контраст у обох темах     |
+| `*` (404)                | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — доступна навігація повернення на головну          |
 
-1. **Гнучкість розмітки:** кожна вкладка рендерить довільну JSX-структуру (опис/навички, компонент завантаження файлів `DocumentsPanel` із динамічним лічильником документів у заголовку вкладки або хронологію статусів), без передачі важких render-функцій через пропси.
-2. **Інкапсуляція доступності (WAI-ARIA):** `Tabs` автоматично зв'язує `aria-controls`, `aria-labelledby`, `role="tablist"`, `role="tab"`, `role="tabpanel"` та керування з клавіатури (`ArrowLeft`, `ArrowRight`, `Home`, `End`) без дублювання логіки в батьківському компоненті.
+## Патерн Compound Components для Tabs (Рівень B)
 
----
+На сторінці деталей застосовано композицію `<Tabs>`, `<Tabs.List>`, `<Tabs.Tab>` і `<Tabs.Panel>`. `TabsRoot` зберігає активну вкладку в контексті `TabsContext`; дочірні компоненти читають або змінюють цей стан. Це дає змогу розміщувати різний вміст вкладок — огляд, документи й історію — без масиву пропсів із render-функціями та не прив'язує API компонента до фіксованої структури сторінки.
 
-## Перевірка доступності — axe DevTools (Рівень C)
+Патерн корисний тут, бо заголовок вкладки «Документи» містить динамічний лічильник, а вміст кожної панелі має окрему структуру. Компонент вкладок централізовано формує WAI-ARIA зв'язки та підтримує клавіатурні `ArrowLeft`, `ArrowRight`, `Home` і `End`. Альтернатива з одним компонентом і набором конфігураційних пропсів зробила б цю композицію менш зручною та передавала б внутрішній layout на рівень конфігурації.
 
-Усі маршрути перевірено розширенням **axe DevTools** у світлій та темній темах, а основний сценарій (пошук, фільтрація, створення відгуку, перемикання вкладок, зміна статусу) протестовано навігацією лише з клавіатури (`Tab`, `Enter`, `Space`, стрілки, `Escape`):
+## Оптимізація рендерів у React Profiler (Рівень A)
 
-| Маршрут                            | Світла тема | Темна тема | Примітки                                                     |
-| :--------------------------------- | :---------: | :--------: | :----------------------------------------------------------- |
-| `/` (Головна)                      | 0 порушень  | 0 порушень | Перевірено контраст і `role="search"`                        |
-| `/applications` (Мої відгуки)      | 0 порушень  | 0 порушень | Живий регіон `role="status"` для лічильника                  |
-| `/applications/new` (Новий відгук) | 0 порушень  | 0 порушень | Прив'язка помилок через `aria-invalid` та `aria-describedby` |
-| `/applications/:id` (Деталі)       | 0 порушень  | 0 порушень | WAI-ARIA `tablist` із клавіатурною навігацією                |
-| `/companies` (Компанії)            | 0 порушень  | 0 порушень | Валідація форми та контраст аватарів                         |
+У `ApplicationsPage` фільтри URL читаються через `useMemo`, результати `filterApplications` обчислюються в `useMemo`, а `handleChange` стабілізований через `useCallback`. `ApplicationCard` і `FiltersBar` обгорнуті в `React.memo`; також мемоізовані `CompanyAvatar` і `StatusBadge`. Це допомагає не перемальовувати незмінені картки при зміні параметрів, що не впливають на їхні пропси. `ApplicationsPage` використовує `useMemo`/`useCallback`, але не обгорнута в `React.memo`.
 
----
+Компонент `<DevProfiler>` у `ApplicationList` у режимі розробки використовує вбудований React `<Profiler>` і виводить у консоль фазу (`mount` або `update`), `actualDuration` та `baseDuration` у мілісекундах. У production піддерево рендериться без обгортки Profiler.
 
-## Оптимізація рендерів у React Profiler (Рівень А)
+**Заміри потрібно внести після однакового відтворюваного прогону до й після оптимізації; значення не вигадувати.** Для порівняння використовуйте той самий набір відгуків, браузер і сценарій. Підставте фактичні мілісекунди та додайте знімки екрана у вказані місця:
 
-**Проблема:** на сторінці `ApplicationsPage` під час введення пошукового запиту, перемикання фільтрів або натискання «Закріпити» на одній із карток відбувався повторний перерахунок фільтрації та перерендер усіх карток `ApplicationCard` у списку, навіть якщо їхні пропси не змінювалися.
+| Сценарій                                                          |                 До оптимізації |              Після оптимізації |
+| ----------------------------------------------------------------- | -----------------------------: | -----------------------------: |
+| Введення пошукового запиту: `ApplicationList` / `ApplicationCard` | _Внести виміряне значення, ms_ | _Внести виміряне значення, ms_ |
+| Закріплення одного відгуку: `ApplicationList` / `ApplicationCard` | _Внести виміряне значення, ms_ | _Внести виміряне значення, ms_ |
 
-**Рішення:**
+**Скріншоти React Profiler**
 
-- Результат фільтрації списку обгорнуто в `useMemo`, залежний лише від масиву заявок, активних параметрів фільтра та `pinnedIds`.
-- Обробник зміни фільтрів стабілізовано через `useCallback`, а компонент картки `ApplicationCard` обгорнуто в `React.memo`.
+- До оптимізації: _додати скриншот із заміром і фазою mount/update_
+- Після оптимізації: _додати скриншот із заміром і фазою mount/update_
 
-| Сценарій у React Profiler (клік «Закріпити» на `/applications`) |  До оптимізації   |   Після оптимізації   |
-| :-------------------------------------------------------------- | :---------------: | :-------------------: |
-| Кількість перерендерених `ApplicationCard`                      | Усі картки списку | Лише 1 змінена картка |
-| Час рендеру коміту (`Render duration`)                          |     _~X.X ms_     |       _~X.X ms_       |
+## Підсумок за рівнями E → D → C → B → A
 
----
+- **E:** React 19, Vite і TypeScript; компоненти з пропсами, керовані поля та форми, стани React і ефекти, списки зі стабільними ключами; ESLint і Prettier; дерево компонентів наведено вище.
+- **D:** React Router 8 із головною, списком, формою, маршрутом деталей із `:id`, редагуванням, компаніями та 404; окремі API-модулі; стани завантаження, помилки й порожнього результату; передавання `AbortSignal` до `fetch`; SPA rewrite у `vercel.json`.
+- **C:** React Hook Form + Zod для форм відгуків і компаній, помилки полів через `aria-invalid` / `aria-describedby`, обробка помилок API й сповіщення; власні хуки `usePinned` і `useServerErrors`; фільтри в URL; діаграма потоку даних і таблиця аудиту axe DevTools.
+- **B:** Zustand-стори `usePinnedStore` і `useUiStore` для спільного клієнтського стану; Compound Components для `Tabs`.
+- **A:** TanStack Query для запитів, мутацій, кешування та інвалідації; мемоізація `ApplicationCard`, `FiltersBar`, `CompanyAvatar`, `StatusBadge` і обчислень/обробника у `ApplicationsPage`; `<DevProfiler>`; Vitest + React Testing Library; TypeScript `strict: true`. Фактичні значення Profiler потрібно внести в таблицю та додати скриншоти.
 
-## Підсумок зробленого за рівнями
+## Використання AI-інструментів
 
-- **Рівень E:** створено застосунок на React 19 + Vite + TypeScript; реалізовано дерево компонентів із типізованими пропсами, керування станом (`useState`), побічні ефекти (`useEffect` для синхронізації теми та заголовка), списки зі стабільними ключами `id`, налаштовано ESLint і Prettier.
-- **Рівень D:** налаштовано клієнтську маршрутизацію на React Router (`/`, `/applications`, `/applications/new`, `/applications/:id`, `/applications/:id/edit`, `/companies`, `*` — 404) та `vercel.json` для SPA-rewrite; винесено шар API в `src/api/` із валідацією відповідей через **Zod**; реалізовано стани завантаження, порожнього результату та помилки з кнопкою повтору (`QueryBoundary`).
-- **Рівень C:** реалізовано спільний стан, власні хуки (`usePinned`, `useDebounce` / фільтри), форми створення й редагування відгуку та компанії на **React Hook Form + Zod** із прив'язкою помилок до полів (`aria-invalid`, `aria-describedby`) і відображенням серверних помилок (`400`/`409`); пройдено перевірку **axe DevTools**.
-- **Рівень B:** підключено **Zustand** (`usePinnedStore` із збереженням у `localStorage` та `useUiStore`); застосовано патерн **Compound Components** для компонента вкладок `Tabs`.
-- **Рівень А:** переведено всі запити й мутації на **TanStack Query** (`queryKey`, автоматична інвалідація кешу після створення, редагування, зміни статусу та роботи з документами); проведено оптимізацію рендерів (`React.memo`, `useMemo`, `useCallback`) із замірами в **React Profiler**; покрито ключові сценарії тестами на **Vitest + React Testing Library**; увімкнено `strict: true` у TypeScript без використання `any`.
-
----
-
-## Використання АІ-інструментів
-
-Під час розробки використовувалися **Claude** та **GitHub Copilot (VS Code)** як допоміжні інструменти для:
-
-- генерації початкового каркаса компонентів, конфігурації ESLint/Prettier і шаблонних тестів Vitest;
-- рефакторингу CSS-верстки та адаптивності для мобільних екранів;
-- перевірки граничних випадків валідації схем Zod та типізації TypeScript.
-
-Усі згенеровані фрагменти перевірено, адаптовано під контракт власного .NET API та протестовано вручну й автоматичними тестами.
+Під час роботи над застосунком використовувався **GitHub Copilot у VS Code** як допоміжний AI-інструмент для аналізу структури коду, розробки й рефакторингу компонентів, тестів та документації. Результати перевірялися в контексті наявних типів і API-контрактів, а також командами `npm test`, `npm run lint`, `npm run format:check` і `npm run build`. Інші інструменти слід зазначати лише за умови їх фактичного використання.
