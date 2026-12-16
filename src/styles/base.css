@@ -62,7 +62,7 @@ mark {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
