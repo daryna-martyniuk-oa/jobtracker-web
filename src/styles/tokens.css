@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+
+  --font-body: 'Inter Variable', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-primary: #059669;
+  --color-primary-strong: #047857;
+  --color-primary-strong-hover: #065f46;
+  --accent: var(--color-primary-strong);
+  --border: var(--color-border);
+  --color-on-primary: #ffffff;
+  --color-accent: #ecfdf5;
+  --color-focus: #2563eb;
+  --color-mark-bg: #fde68a;
+  --color-mark-text: #0f172a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+
+  --badge-applied-bg: #e2e8f0;
+  --badge-applied-fg: #334155;
+  --badge-testtask-bg: #fffbeb;
+  --badge-testtask-fg: #92400e;
+  --badge-interview-bg: #eff6ff;
+  --badge-interview-fg: #1d4ed8;
+  --badge-offer-bg: #ecfdf5;
+  --badge-offer-fg: #047857;
+  --badge-rejected-bg: #fef2f2;
+  --badge-rejected-fg: #b91c1c;
+  --badge-withdrawn-bg: #f1f5f9;
+  --badge-withdrawn-fg: #475569;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgb(15 23 42 / 0.035);
+  --shadow-md: 0 12px 32px rgb(15 23 42 / 0.07);
+  --control-height: 2.75rem;
+  --container-width: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-muted: #162338;
+  --color-text: #f1f5f9;
+  --color-text-muted: #cbd5e1;
+  --color-border: #334155;
+  --color-primary: #34d399;
+  --color-primary-strong: #34d399;
+  --color-primary-strong-hover: #6ee7b7;
+  --accent: var(--color-primary-strong);
+  --border: var(--color-border);
+  --color-on-primary: #022c22;
+  --color-accent: #064e3b;
+  --color-focus: #93c5fd;
+  --color-mark-bg: #854d0e;
+  --color-mark-text: #fef9c3;
+  --color-danger: #fca5a5;
+  --color-danger-bg: #450a0a;
+  --color-success: #6ee7b7;
+  --color-success-bg: #064e3b;
+
+  --badge-applied-bg: #334155;
+  --badge-applied-fg: #e2e8f0;
+  --badge-testtask-bg: #451a03;
+  --badge-testtask-fg: #fcd34d;
+  --badge-interview-bg: #172554;
+  --badge-interview-fg: #93c5fd;
+  --badge-offer-bg: #064e3b;
+  --badge-offer-fg: #6ee7b7;
+  --badge-rejected-bg: #450a0a;
+  --badge-rejected-fg: #fca5a5;
+  --badge-withdrawn-bg: #1e293b;
+  --badge-withdrawn-fg: #cbd5e1;
+
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 12px 32px rgb(0 0 0 / 0.25);
+}
