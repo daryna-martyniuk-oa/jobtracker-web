@@ -2,13 +2,11 @@
 
 **Заявлений рівень: A** — застосунок реалізує вимоги рівнів E, D, C, B і A. Рівень і оцінка підтверджуються під час захисту.
 
-| Ресурс            | Адреса                                         |
-| ----------------- | ---------------------------------------------- |
-| GitHub — фронтенд | `https://github.com/<username>/jobtracker-web` |
-| GitHub — .NET API | `https://github.com/<username>/JobTracker`     |
-| Vercel            | `https://<project>.vercel.app/`                |
-
-> Перед поданням замініть адреси з `<...>` на фактичні посилання на репозиторії та опублікований застосунок.
+| Ресурс            | Адреса                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| GitHub — фронтенд | `https://github.com/daryna-martyniuk-oa/jobtracker-web`                                |
+| GitHub — .NET API | `https://github.com/daryna-martyniuk/job_tracker_rest_api_final_project`               |
+| Vercel            | `https://jobtracker-web-liard.vercel.app/applications/application-brightbyte-frontend` |
 
 ## Про проєкт та суть рішення
 
@@ -39,8 +37,6 @@
 npm install
 npm run dev
 ```
-
-Vite запустить застосунок, зазвичай на `http://localhost:5173`.
 
 Для підключення до REST API скопіюйте шаблон оточення та вкажіть адресу бекенду:
 
@@ -121,42 +117,42 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    df_app["App"] -.->|"children"| df_qcp["QueryClientProvider"]
-    df_qcp -.->|"children"| df_router["BrowserRouter"]
-    df_router -.->|"children"| df_routes["Routes"]
-    df_routes -.->|"children"| df_layout["Layout<br/>useUiStore + usePinnedStore"]
-    df_layout -->|"Outlet"| df_outlet["Outlet"]
-    df_layout -->|"без пропсів"| df_toasts["ToastRegion<br/>useUiStore"]
-    df_layout -->|"без пропсів"| df_nav["Навігація"]
+    df_app["App (Кореневий компонент)"] -.->|"children"| df_qcp["QueryClientProvider (Провайдер запитів)"]
+    df_qcp -.->|"children"| df_router["BrowserRouter (Маршрутизація)"]
+    df_router -.->|"children"| df_routes["Routes (Набір маршрутів)"]
+    df_routes -.->|"children"| df_layout["Layout (Каркас сторінки)<br/>useUiStore + usePinnedStore"]
+    df_layout -->|"Outlet"| df_outlet["Outlet (Місце сторінки)"]
+    df_layout -->|"без пропсів"| df_toasts["ToastRegion (Сповіщення)<br/>useUiStore"]
+    df_layout -->|"без пропсів"| df_nav["Навігація (Меню)"]
 
-    df_outlet -->|"route element"| df_home["HomePage<br/>useApplicationsQuery"]
-    df_outlet -->|"route element"| df_apps["ApplicationsPage<br/>useApplicationsQuery + usePinned + useSearchParams"]
-    df_outlet -->|"route element"| df_form_page["ApplicationFormPage"]
-    df_outlet -->|"route element"| df_details_page["ApplicationDetailsPage<br/>useApplicationQuery"]
-    df_outlet -->|"route element"| df_companies["CompaniesPage<br/>useCompaniesQuery"]
+    df_outlet -->|"route element"| df_home["HomePage (Головна)<br/>useApplicationsQuery"]
+    df_outlet -->|"route element"| df_apps["ApplicationsPage (Мої відгуки)<br/>useApplicationsQuery + usePinned + useSearchParams"]
+    df_outlet -->|"route element"| df_form_page["ApplicationFormPage (Створення або редагування)"]
+    df_outlet -->|"route element"| df_details_page["ApplicationDetailsPage (Деталі відгуку)<br/>useApplicationQuery"]
+    df_outlet -->|"route element"| df_companies["CompaniesPage (Компанії)<br/>useCompaniesQuery"]
 
-    df_home -->|"applications, query, pinnedIds, onTogglePin"| df_home_list["ApplicationList"]
-    df_apps -->|"filters, onChange"| df_filters["FiltersBar"]
-    df_apps -->|"applications, query, pinnedIds, onTogglePin"| df_apps_list["ApplicationList"]
-    df_home_list -->|"application, query, isPinned, onTogglePin"| df_card["ApplicationCard"]
+    df_home -->|"applications, query, pinnedIds, onTogglePin"| df_home_list["ApplicationList (Список карток)"]
+    df_apps -->|"filters, onChange"| df_filters["FiltersBar (Панель фільтрів)"]
+    df_apps -->|"applications, query, pinnedIds, onTogglePin"| df_apps_list["ApplicationList (Список карток)"]
+    df_home_list -->|"application, query, isPinned, onTogglePin"| df_card["ApplicationCard (Картка відгуку)"]
     df_apps_list -->|"application, query, isPinned, onTogglePin"| df_card
-    df_card -->|"name"| df_avatar["CompanyAvatar"]
-    df_card -->|"status"| df_badge["StatusBadge"]
+    df_card -->|"name"| df_avatar["CompanyAvatar (Аватар компанії)"]
+    df_card -->|"status"| df_badge["StatusBadge (Бейдж статусу)"]
 
-    df_details_page -->|"query"| df_details_qb["QueryBoundary"]
+    df_details_page -->|"query"| df_details_qb["QueryBoundary (Стани запиту)"]
     df_details_page -.->|"children"| df_details_qb
-    df_details_qb -.->|"children"| df_details["ApplicationDetailsContent"]
-    df_details["ApplicationDetailsContent<br/>useState(confirmOpen) + useDeleteApplication + useUiStore"] -->|"application, onDelete"| df_header["ApplicationHeader"]
-    df_details -->|"application"| df_meta["ApplicationMetaGrid"]
-    df_details -->|"defaultValue"| df_tabs["Tabs<br/>useState + TabsContext.Provider"]
+    df_details_qb -.->|"children"| df_details["ApplicationDetailsContent (Контент деталей)"]
+    df_details["ApplicationDetailsContent (Контент деталей)<br/>useState(confirmOpen) + useDeleteApplication + useUiStore"] -->|"application, onDelete"| df_header["ApplicationHeader (Шапка відгуку)"]
+    df_details -->|"application"| df_meta["ApplicationMetaGrid (Метадані відгуку)"]
+    df_details -->|"defaultValue"| df_tabs["Tabs (Вкладки)<br/>useState + TabsContext.Provider"]
     df_details -.->|"children"| df_tabs
-    df_details -->|"application"| df_status_form["StatusChangeForm<br/>useState(status, comment) + useChangeStatus + useUiStore"]
-    df_details -->|"open, title, message, confirmLabel, onConfirm, onCancel"| df_dialog["ConfirmDialog"]
-    df_header -->|"name"| df_header_avatar["CompanyAvatar"]
-    df_header -->|"status"| df_header_badge["StatusBadge"]
-    df_tabs -.->|"children"| df_tabs_list["Tabs.List"]
-    df_tabs -.->|"children"| df_tabs_tab["Tabs.Tab<br/>TabsContext"]
-    df_tabs -.->|"children"| df_tabs_panel["Tabs.Panel<br/>TabsContext"]
+    df_details -->|"application"| df_status_form["StatusChangeForm (Зміна статусу)<br/>useState(status, comment) + useChangeStatus + useUiStore"]
+    df_details -->|"open, title, message, confirmLabel, onConfirm, onCancel"| df_dialog["ConfirmDialog (Діалог видалення)"]
+    df_header -->|"name"| df_header_avatar["CompanyAvatar (Аватар компанії)"]
+    df_header -->|"status"| df_header_badge["StatusBadge (Бейдж статусу)"]
+    df_tabs -.->|"children"| df_tabs_list["Tabs.List (Список вкладок)"]
+    df_tabs -.->|"children"| df_tabs_tab["Tabs.Tab (Кнопка вкладки)<br/>TabsContext"]
+    df_tabs -.->|"children"| df_tabs_panel["Tabs.Panel (Панель вкладки)<br/>TabsContext"]
     df_details -->|"label"| df_tabs_list
     df_details -->|"value"| df_tabs_tab
     df_tabs_list -.->|"children"| df_tabs_tab
@@ -164,18 +160,18 @@ flowchart TD
     df_tabs_panel -.->|"children"| df_overview
     df_tabs_panel -.->|"children"| df_documents
     df_tabs_panel -.->|"children"| df_history
-    df_details -->|"application"| df_overview["ApplicationOverview"]
-    df_details -->|"applicationId, documents"| df_documents["DocumentsPanel<br/>useUploadDocument + useDeleteDocument"]
-    df_details -->|"application"| df_history["StatusHistoryTimeline"]
-    df_documents -->|"applicationId, documents"| df_documents_list["DocumentsList"]
+    df_details -->|"application"| df_overview["ApplicationOverview (Огляд відгуку)"]
+    df_details -->|"applicationId, documents"| df_documents["DocumentsPanel (Документи)<br/>useUploadDocument + useDeleteDocument"]
+    df_details -->|"application"| df_history["StatusHistoryTimeline (Історія статусів)"]
+    df_documents -->|"applicationId, documents"| df_documents_list["DocumentsList (Список документів)"]
 
-    df_form_page -->|"application?, onSaved"| df_form["ApplicationForm<br/>useForm + useCompaniesQuery + useSkillsQuery + mutations"]
-    df_form -->|"application, companies, skills, control, register, errors"| df_main_fields["ApplicationMainFields"]
-    df_form -->|"register, errors"| df_attr_fields["ApplicationAttributesFields"]
-    df_main_fields -->|"skills, value, onChange, error"| df_skills["SkillsPicker<br/>useCreateSkill"]
+    df_form_page -->|"application?, onSaved"| df_form["ApplicationForm (Форма відгуку)<br/>useForm + useCompaniesQuery + useSkillsQuery + mutations"]
+    df_form -->|"application, companies, skills, control, register, errors"| df_main_fields["ApplicationMainFields (Основні поля)"]
+    df_form -->|"register, errors"| df_attr_fields["ApplicationAttributesFields (Додаткові атрибути)"]
+    df_main_fields -->|"skills, value, onChange, error"| df_skills["SkillsPicker (Вибір скілів)<br/>useCreateSkill"]
 
-    df_companies -->|"без пропсів"| df_company_form["CompanyForm<br/>useCreateCompany"]
-    df_companies -->|"name"| df_company_avatar["CompanyAvatar"]
+    df_companies -->|"без пропсів"| df_company_form["CompanyForm (Форма компанії)<br/>useCreateCompany"]
+    df_companies -->|"name"| df_company_avatar["CompanyAvatar (Аватар компанії)"]
 
     classDef df_state fill:#fff3cd,stroke:#d39e00;
     classDef df_external fill:#d1ecf1,stroke:#0c5460;
@@ -192,7 +188,6 @@ flowchart TD
 - Синій — компоненти, які читають зовнішній стан/контекст/хуки.
 - Жовтий із синьою рамкою — компонент одночасно зберігає власний стан і читає зовнішні хуки.
 - Суцільна стрілка — пропси або колбеки; пунктирна — готові дочірні елементи через `children`.
-
 
 ## Доступність — axe DevTools (Рівень C)
 
@@ -231,14 +226,6 @@ flowchart TD
 
 - До оптимізації: _додати скриншот із заміром і фазою mount/update_
 - Після оптимізації: _додати скриншот із заміром і фазою mount/update_
-
-## Короткий підсумок того, що було зроблено
-
-- **E:** React 19 + Vite + TypeScript, компоненти з пропсами, керований стан і списки зі стабільними ключами.
-- **D:** React Router із маршрутами списку, деталей, редагування й 404; окремий API-шар і стани завантаження/помилки/порожнього результату.
-- **C:** React Hook Form + Zod, прив'язані помилки полів та доступність; власні хуки й фільтри в URL.
-- **B:** Zustand для теми й закріплених відгуків; Compound Components для вкладок `Tabs`.
-- **A:** TanStack Query, мемоізація, Vitest + React Testing Library і строгий TypeScript без `any`.
 
 ## Підсумок за рівнями E → D → C → B → A
 
