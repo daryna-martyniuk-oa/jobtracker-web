@@ -27,9 +27,9 @@
 
 ### Архітектура роботи з даними
 
-Фронтенд інтегрується з окремим REST API на **.NET 10 + PostgreSQL**. Виклики винесені в `src/api/`; форми перевіряють введення за допомогою React Hook Form і Zod, а відповіді REST API перевіряються Zod-схемами перед використанням у застосунку.
+На Vercel застосунок працює в **автономному демо-режимі**: при першому запуску початкові дані завантажуються з `public/db.json`, а всі зміни (відгуки, статуси, компанії, скіли й метадані документів) зберігаються в `localStorage` браузера. У цьому режимі `VITE_API_URL` не задано, тому **HTTP-запитів до бекенду немає**. Байти файлів у локальному сховищі не зберігаються — деморежим працює з метаданими документів.
 
-Коли `VITE_API_URL` не задано, клієнтський API-шар автоматично використовує `public/db.json` як початковий seed і зберігає зміни в `localStorage` браузера. Якщо налаштований бекенд завершується саме мережевою помилкою, клієнт також переходить на локальне сховище. Це дає змогу розгорнути фронтенд на **Vercel без запущеного локального .NET сервера**. У деморежимі документи представлені метаданими — байти файлів у `localStorage` не зберігаються. Дані демо-режиму можна скинути, очистивши локальні дані сайту в браузері.
+Під час захисту запускається власний **.NET 10 REST API** локально з PostgreSQL. Для роботи з ним у `.env` задається змінна `VITE_API_URL`, і фронтенд використовує реальний REST API. У локальному режимі мережевий збій API автоматично перемикає клієнт на `public/db.json` + `localStorage`; HTTP-помилки бекенду не вважаються мережевим збоям і не запускають fallback.
 
 ## Локальний запуск
 
@@ -117,86 +117,96 @@ flowchart TD
 
 ## Потік даних і спільний стан (Рівні C, B, A)
 
-Серверні дані кешує TanStack Query. Query-функції отримують `AbortSignal` від бібліотеки й передають його API-модулям. `client.ts` перевіряє відповіді Zod-схемами та за відсутньої URL або мережевого збою маршрутизує запит до fallback-сховища. Клієнтський стан закріплених відгуків і теми зберігається через Zustand; фільтри сторінки синхронізовані з URL Search Params.
+Діаграма показує дерево компонентів: де зберігається стан, які компоненти читають зовнішні хуки або контекст і які пропси передаються вниз.
 
 ```mermaid
 flowchart TD
-    ApplicationsPage --> useApplicationsQuery
-    ApplicationDetailsPage --> useApplicationQuery
-    ApplicationForm --> useCompaniesQuery
-    ApplicationForm --> useSkillsQuery
-    CompaniesPage --> useCompaniesQuery
+    df_app["App"] -.->|"children"| df_qcp["QueryClientProvider"]
+    df_qcp -.->|"children"| df_router["BrowserRouter"]
+    df_router -.->|"children"| df_routes["Routes"]
+    df_routes -.->|"children"| df_layout["Layout<br/>useUiStore + usePinnedStore"]
+    df_layout -->|"Outlet"| df_outlet["Outlet"]
+    df_layout -->|"без пропсів"| df_toasts["ToastRegion<br/>useUiStore"]
+    df_layout -->|"без пропсів"| df_nav["Навігація"]
 
-    useApplicationsQuery --> queryKeys["queryKeys.applications.list"]
-    useApplicationQuery --> queryKeys["queryKeys.applications.detail(id)"]
-    useCompaniesQuery --> queryKeys["queryKeys.companies.all"]
-    useSkillsQuery --> queryKeys["queryKeys.skills.all"]
-    queryKeys --> TanStackQuery["TanStack Query cache"]
-    TanStackQuery --> APIQueries["src/api/applications.ts, companies.ts, skills.ts"]
-    APIQueries --> client["src/api/client.ts: request / requestVoid"]
-    client --> RestApi["REST API (.NET 10 + PostgreSQL)"]
-    RestApi --> client
-    client --> fallbackRequest["fallbackRequest"]
-    fallbackRequest --> dbJson["public/db.json (first run)"]
-    fallbackRequest --> localStorage["localStorage demo database"]
-    fallbackRequest --> client
-    client --> Zod["Zod response schemas"]
-    Zod --> TanStackQuery
+    df_outlet -->|"route element"| df_home["HomePage<br/>useApplicationsQuery"]
+    df_outlet -->|"route element"| df_apps["ApplicationsPage<br/>useApplicationsQuery + usePinned + useSearchParams"]
+    df_outlet -->|"route element"| df_form_page["ApplicationFormPage"]
+    df_outlet -->|"route element"| df_details_page["ApplicationDetailsPage<br/>useApplicationQuery"]
+    df_outlet -->|"route element"| df_companies["CompaniesPage<br/>useCompaniesQuery"]
 
-    ApplicationForm --> useCreateApplication
-    ApplicationForm --> useUpdateApplication
-    StatusChangeForm --> useChangeStatus
-    DocumentsPanel --> useUploadDocument
-    DocumentsPanel --> useDeleteDocument
-    CompanyForm --> useCreateCompany
-    SkillsPicker --> useCreateSkill
-    useCreateApplication --> mutationHooks["src/hooks/mutations.ts"]
-    useUpdateApplication --> mutationHooks
-    useChangeStatus --> mutationHooks
-    useUploadDocument --> mutationHooks
-    useDeleteDocument --> mutationHooks
-    mutationHooks --> APIQueries
-    mutationHooks --> useInvalidateApplications
-    useInvalidateApplications --> invalidateApps["queryClient.invalidateQueries(applications)"]
-    invalidateApps --> TanStackQuery
-    useCreateCompany --> invalidateCompanies["invalidateQueries(companies)"]
-    useCreateSkill --> invalidateSkills["invalidateQueries(skills)"]
-    invalidateCompanies --> TanStackQuery
-    invalidateSkills --> TanStackQuery
+    df_home -->|"applications, query, pinnedIds, onTogglePin"| df_home_list["ApplicationList"]
+    df_apps -->|"filters, onChange"| df_filters["FiltersBar"]
+    df_apps -->|"applications, query, pinnedIds, onTogglePin"| df_apps_list["ApplicationList"]
+    df_home_list -->|"application, query, isPinned, onTogglePin"| df_card["ApplicationCard"]
+    df_apps_list -->|"application, query, isPinned, onTogglePin"| df_card
+    df_card -->|"name"| df_avatar["CompanyAvatar"]
+    df_card -->|"status"| df_badge["StatusBadge"]
 
-    ApplicationsPage --> usePinned
-    usePinned --> usePinnedStore["usePinnedStore (persist)"]
-    usePinned --> ApplicationsPage
-    usePinnedStore --> Layout
-    Layout --> useUiStore["useUiStore (theme, toasts)"]
-    ToastRegion --> useUiStore
-    ApplicationForm --> useUiStore
-    StatusChangeForm --> useUiStore
-    DocumentsPanel --> useUiStore
+    df_details_page -->|"query"| df_details_qb["QueryBoundary"]
+    df_details_page -.->|"children"| df_details_qb
+    df_details_qb -.->|"children"| df_details["ApplicationDetailsContent"]
+    df_details["ApplicationDetailsContent<br/>useState(confirmOpen) + useDeleteApplication + useUiStore"] -->|"application, onDelete"| df_header["ApplicationHeader"]
+    df_details -->|"application"| df_meta["ApplicationMetaGrid"]
+    df_details -->|"defaultValue"| df_tabs["Tabs<br/>useState + TabsContext.Provider"]
+    df_details -.->|"children"| df_tabs
+    df_details -->|"application"| df_status_form["StatusChangeForm<br/>useState(status, comment) + useChangeStatus + useUiStore"]
+    df_details -->|"open, title, message, confirmLabel, onConfirm, onCancel"| df_dialog["ConfirmDialog"]
+    df_header -->|"name"| df_header_avatar["CompanyAvatar"]
+    df_header -->|"status"| df_header_badge["StatusBadge"]
+    df_tabs -.->|"children"| df_tabs_list["Tabs.List"]
+    df_tabs -.->|"children"| df_tabs_tab["Tabs.Tab<br/>TabsContext"]
+    df_tabs -.->|"children"| df_tabs_panel["Tabs.Panel<br/>TabsContext"]
+    df_details -->|"label"| df_tabs_list
+    df_details -->|"value"| df_tabs_tab
+    df_tabs_list -.->|"children"| df_tabs_tab
+    df_details -->|"value"| df_tabs_panel
+    df_tabs_panel -.->|"children"| df_overview
+    df_tabs_panel -.->|"children"| df_documents
+    df_tabs_panel -.->|"children"| df_history
+    df_details -->|"application"| df_overview["ApplicationOverview"]
+    df_details -->|"applicationId, documents"| df_documents["DocumentsPanel<br/>useUploadDocument + useDeleteDocument"]
+    df_details -->|"application"| df_history["StatusHistoryTimeline"]
+    df_documents -->|"applicationId, documents"| df_documents_list["DocumentsList"]
 
-    FiltersBar --> handleChange["ApplicationsPage.handleChange"]
-    handleChange --> searchParams["useSearchParams: q, status, work, type, pinned"]
-    searchParams --> readFilters
-    readFilters --> ApplicationsPage
-    ApplicationsPage --> filterApplications
-    filterApplications --> ApplicationList
+    df_form_page -->|"application?, onSaved"| df_form["ApplicationForm<br/>useForm + useCompaniesQuery + useSkillsQuery + mutations"]
+    df_form -->|"application, companies, skills, control, register, errors"| df_main_fields["ApplicationMainFields"]
+    df_form -->|"register, errors"| df_attr_fields["ApplicationAttributesFields"]
+    df_main_fields -->|"skills, value, onChange, error"| df_skills["SkillsPicker<br/>useCreateSkill"]
+
+    df_companies -->|"без пропсів"| df_company_form["CompanyForm<br/>useCreateCompany"]
+    df_companies -->|"name"| df_company_avatar["CompanyAvatar"]
+
+    classDef df_state fill:#fff3cd,stroke:#d39e00;
+    classDef df_external fill:#d1ecf1,stroke:#0c5460;
+    classDef df_both fill:#fff3cd,stroke:#0c5460,stroke-width:3px;
+
+    class df_qcp,df_router,df_tabs df_state;
+    class df_layout,df_toasts,df_home,df_apps,df_details_page,df_companies,df_company_form,df_skills,df_documents,df_tabs_tab,df_tabs_panel df_external;
+    class df_form,df_details,df_status_form df_both;
 ```
 
-## Доступність — axe DevTools (Рівень C)
+Легенда:
+
+- Жовтий — провайдери або компоненти, що зберігають власний стан.
+- Синій — компоненти, які читають зовнішній стан/контекст/хуки.
+- Жовтий із синьою рамкою — компонент одночасно зберігає власний стан і читає зовнішні хуки.
+- Суцільна стрілка — пропси або колбеки; пунктирна — готові дочірні елементи через `children`.
+
 
 ## Доступність — axe DevTools (Рівень C)
 
 Усі маршрути перевірено розширенням **axe DevTools** (axe-core 4.14) у світлій та темній темах: виявлено **0 порушень стандартів WCAG** (1 рекомендація Best Practices). Основний користувацький сценарій — перехід через skip-посилання («Перейти до вмісту»), пошук, фільтрація, створення відгуку, перемикання вкладок (`ArrowLeft`/`ArrowRight`), зміна статусу та закриття модального діалогу (`Escape`) — повністю пройдено лише з клавіатури.
 
-| Маршрут                  | Світла тема                             | Темна тема                              | Дата / примітки                                                |
-| ------------------------ | --------------------------------------- | --------------------------------------- | -------------------------------------------------------------- |
-| `/`                      | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — пройдено, коректна семантика `search` та контраст |
-| `/applications`          | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — доступний skip-link та живий регіон `role="status"` |
-| `/applications/new`      | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — помилки прив'язані через `aria-invalid` / `aria-describedby` |
-| `/applications/:id`      | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — WAI-ARIA `tablist` із клавіатурною навігацією     |
-| `/applications/:id/edit` | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — заповнена форма пройшла перевірку без порушень    |
-| `/companies`             | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — коректні мітки полів та контраст у обох темах     |
-| `*` (404)                | 0 порушень WCAG (1 Best Practice)       | 0 порушень WCAG (1 Best Practice)       | 16.12.2026 — доступна навігація повернення на головну          |
+| Маршрут                  | Світла тема                       | Темна тема                        | Дата / примітки                                                           |
+| ------------------------ | --------------------------------- | --------------------------------- | ------------------------------------------------------------------------- |
+| `/`                      | 0 порушень WCAG (1 Best Practice) | 0 порушень WCAG (1 Best Practice) | 16.12.2026 — пройдено, коректна семантика `search` та контраст            |
+| `/applications`          | 0 порушень WCAG (1 Best Practice) | 0 порушень WCAG (1 Best Practice) | 16.12.2026 — доступний skip-link та живий регіон `role="status"`          |
+| `/applications/new`      | 0 порушень WCAG (1 Best Practice) | 0 порушень WCAG (1 Best Practice) | 16.12.2026 — помилки прив'язані через `aria-invalid` / `aria-describedby` |
+| `/applications/:id`      | 0 порушень WCAG (1 Best Practice) | 0 порушень WCAG (1 Best Practice) | 16.12.2026 — WAI-ARIA `tablist` із клавіатурною навігацією                |
+| `/applications/:id/edit` | 0 порушень WCAG (1 Best Practice) | 0 порушень WCAG (1 Best Practice) | 16.12.2026 — заповнена форма пройшла перевірку без порушень               |
+| `/companies`             | 0 порушень WCAG (1 Best Practice) | 0 порушень WCAG (1 Best Practice) | 16.12.2026 — коректні мітки полів та контраст у обох темах                |
+| `*` (404)                | 0 порушень WCAG (1 Best Practice) | 0 порушень WCAG (1 Best Practice) | 16.12.2026 — доступна навігація повернення на головну                     |
 
 ## Патерн Compound Components для Tabs (Рівень B)
 
@@ -221,6 +231,14 @@ flowchart TD
 
 - До оптимізації: _додати скриншот із заміром і фазою mount/update_
 - Після оптимізації: _додати скриншот із заміром і фазою mount/update_
+
+## Короткий підсумок того, що було зроблено
+
+- **E:** React 19 + Vite + TypeScript, компоненти з пропсами, керований стан і списки зі стабільними ключами.
+- **D:** React Router із маршрутами списку, деталей, редагування й 404; окремий API-шар і стани завантаження/помилки/порожнього результату.
+- **C:** React Hook Form + Zod, прив'язані помилки полів та доступність; власні хуки й фільтри в URL.
+- **B:** Zustand для теми й закріплених відгуків; Compound Components для вкладок `Tabs`.
+- **A:** TanStack Query, мемоізація, Vitest + React Testing Library і строгий TypeScript без `any`.
 
 ## Підсумок за рівнями E → D → C → B → A
 
