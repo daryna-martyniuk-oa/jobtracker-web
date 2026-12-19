@@ -4,11 +4,9 @@
 
 | Ресурс            | Адреса                                         |
 | ----------------- | ---------------------------------------------- |
-| GitHub — фронтенд | `https://github.com/<username>/jobtracker-web` |
-| GitHub — .NET API | `https://github.com/<username>/JobTracker`     |
-| Vercel            | `https://<project>.vercel.app/`                |
-
-> Перед поданням замініть адреси з `<...>` на фактичні посилання на репозиторії та опублікований застосунок.
+| GitHub — фронтенд | `https://github.com/daryna-martyniuk-oa/jobtracker-web` |
+| GitHub — .NET API | `https://github.com/daryna-martyniuk/job_tracker_rest_api_final_project`     |
+| Vercel            | `https://jobtracker-web-liard.vercel.app/applications/application-brightbyte-frontend`                |
 
 ## Про проєкт та суть рішення
 
@@ -39,8 +37,6 @@
 npm install
 npm run dev
 ```
-
-Vite запустить застосунок, зазвичай на `http://localhost:5173`.
 
 Для підключення до REST API скопіюйте шаблон оточення та вкажіть адресу бекенду:
 
@@ -231,14 +227,6 @@ flowchart TD
 
 - До оптимізації: _додати скриншот із заміром і фазою mount/update_
 - Після оптимізації: _додати скриншот із заміром і фазою mount/update_
-
-## Короткий підсумок того, що було зроблено
-
-- **E:** React 19 + Vite + TypeScript, компоненти з пропсами, керований стан і списки зі стабільними ключами.
-- **D:** React Router із маршрутами списку, деталей, редагування й 404; окремий API-шар і стани завантаження/помилки/порожнього результату.
-- **C:** React Hook Form + Zod, прив'язані помилки полів та доступність; власні хуки й фільтри в URL.
-- **B:** Zustand для теми й закріплених відгуків; Compound Components для вкладок `Tabs`.
-- **A:** TanStack Query, мемоізація, Vitest + React Testing Library і строгий TypeScript без `any`.
 
 ## Підсумок за рівнями E → D → C → B → A
 
