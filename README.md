@@ -46,7 +46,7 @@ Vite запустить застосунок, зазвичай на `http://loca
 Copy-Item .env.example .env
 ```
 
-У поточному `.env.example` задано `VITE_API_URL=https://localhost:7001`. Якщо API слухає іншу адресу, змініть значення відповідно до конфігурації бекенду. Фронтенд-репозиторій не містить коду .NET API чи налаштувань PostgreSQL; запускайте їх за інструкціями відповідного бекенд-репозиторію. Для деморежиму не задавайте `VITE_API_URL` (або приберіть цей рядок із `.env`). На Vercel залиште змінну `VITE_API_URL` незаданою, якщо деплой має працювати без бекенду.
+У поточному `.env.example` задано `VITE_API_URL=https://localhost:7001`. Якщо API слухає іншу адресу, змініть значення відповідно до конфігурації бекенду. Фронтенд-репозиторій не містить коду .NET API чи налаштувань PostgreSQL; запускайте їх за інструкціями відповідного бекенд-репозиторію.
 
 Перевірки, визначені у `package.json`:
 
@@ -215,10 +215,6 @@ flowchart TD
 
 У `ApplicationsPage` фільтри URL читаються через `useMemo`, результати `filterApplications` обчислюються в `useMemo`, а `handleChange` стабілізований через `useCallback`. `ApplicationCard` і `FiltersBar` обгорнуті в `React.memo`; також мемоізовані `CompanyAvatar` і `StatusBadge`. Це допомагає не перемальовувати незмінені картки при зміні параметрів, що не впливають на їхні пропси. `ApplicationsPage` використовує `useMemo`/`useCallback`, але не обгорнута в `React.memo`.
 
-Компонент `<DevProfiler>` у `ApplicationList` у режимі розробки використовує вбудований React `<Profiler>` і виводить у консоль фазу (`mount` або `update`), `actualDuration` та `baseDuration` у мілісекундах. У production піддерево рендериться без обгортки Profiler.
-
-**Заміри потрібно внести після однакового відтворюваного прогону до й після оптимізації; значення не вигадувати.** Для порівняння використовуйте той самий набір відгуків, браузер і сценарій. Підставте фактичні мілісекунди та додайте знімки екрана у вказані місця:
-
 | Сценарій                                                          | До оптимізації | Після оптимізації |
 | ----------------------------------------------------------------- | -------------: | ----------------: |
 | Закріплення одного відгуку: увесь коміт (`Render duration`)       | `22.6 ms`      | `10.6 ms`         |
@@ -239,7 +235,7 @@ flowchart TD
 - **D:** React Router 8 із головною, списком, формою, маршрутом деталей із `:id`, редагуванням, компаніями та 404; окремі API-модулі; стани завантаження, помилки й порожнього результату; передавання `AbortSignal` до `fetch`; SPA rewrite у `vercel.json`.
 - **C:** React Hook Form + Zod для форм відгуків і компаній, помилки полів через `aria-invalid` / `aria-describedby`, обробка помилок API й сповіщення; власні хуки `usePinned` і `useServerErrors`; фільтри в URL; діаграма потоку даних і таблиця аудиту axe DevTools.
 - **B:** Zustand-стори `usePinnedStore` і `useUiStore` для спільного клієнтського стану; Compound Components для `Tabs`.
-- **A:** TanStack Query для запитів, мутацій, кешування та інвалідації; мемоізація `ApplicationCard`, `FiltersBar`, `CompanyAvatar`, `StatusBadge` і обчислень/обробника у `ApplicationsPage`; `<DevProfiler>`; Vitest + React Testing Library; TypeScript `strict: true`. Фактичні значення Profiler потрібно внести в таблицю та додати скриншоти.
+- **A:** TanStack Query для запитів, мутацій, кешування та інвалідації; мемоізація `ApplicationCard`, `FiltersBar`, `CompanyAvatar`, `StatusBadge` і обчислень/обробника у `ApplicationsPage`; `<DevProfiler>`; Vitest + React Testing Library; TypeScript `strict: true`.
 
 ## Використання AI-інструментів
 
